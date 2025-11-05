@@ -1,0 +1,881 @@
+{
+	"info": {
+		"_postman_id": "study-platform-collection",
+		"name": "Study Platform API",
+		"description": "Коллекция запросов для учебной платформы по ORM и Hibernate",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Create Teacher",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Иван Преподаватель\",\n  \"email\": \"teacher@example.com\",\n  \"role\": \"TEACHER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "Create Student",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Анна Студент\",\n  \"email\": \"student@example.com\",\n  \"role\": \"STUDENT\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "Get All Users",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/users",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users"]
+						}
+					}
+				},
+				{
+					"name": "Get User by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update User",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Иван Преподаватель (обновлено)\",\n  \"email\": \"teacher@example.com\",\n  \"role\": \"TEACHER\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/users/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Categories",
+			"item": [
+				{
+					"name": "Create Category",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Программирование\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Get All Categories",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Get Category by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Courses",
+			"item": [
+				{
+					"name": "Create Course",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Основы Hibernate и JPA\",\n  \"description\": \"Изучение ORM-фреймворка Hibernate и JPA для работы с базами данных\",\n  \"category\": {\n    \"id\": 1\n  },\n  \"teacher\": {\n    \"id\": 1\n  },\n  \"duration\": 40,\n  \"startDate\": \"2024-01-15\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses"]
+						}
+					}
+				},
+				{
+					"name": "Get All Courses",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses"]
+						}
+					}
+				},
+				{
+					"name": "Get Course by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Course Details",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/details",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "details"]
+						}
+					}
+				},
+				{
+					"name": "Get Courses by Category",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/category/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "category", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Courses by Teacher",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/teacher/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "teacher", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Course",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Основы Hibernate и JPA (обновлено)\",\n  \"description\": \"Обновленное описание курса\",\n  \"duration\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Enrollments",
+			"item": [
+				{
+					"name": "Enroll Student to Course",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/enroll?userId=2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "enroll"],
+							"query": [
+								{
+									"key": "userId",
+									"value": "2"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Student Courses",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/users/2/courses",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "2", "courses"]
+						}
+					}
+				},
+				{
+					"name": "Get Course Students",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/students",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "students"]
+						}
+					}
+				},
+				{
+					"name": "Unenroll Student",
+					"request": {
+						"method": "DELETE",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/enroll/2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "enroll", "2"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Modules",
+			"item": [
+				{
+					"name": "Create Module",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Введение в Hibernate\",\n  \"orderIndex\": 1,\n  \"description\": \"Базовые концепции ORM и настройка Hibernate\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/modules",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "modules"]
+						}
+					}
+				},
+				{
+					"name": "Get Course Modules",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/modules",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "modules"]
+						}
+					}
+				},
+				{
+					"name": "Update Module",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Введение в Hibernate (обновлено)\",\n  \"description\": \"Обновленное описание модуля\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/modules/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "modules", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Lessons",
+			"item": [
+				{
+					"name": "Create Lesson",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Что такое ORM\",\n  \"orderIndex\": 1,\n  \"content\": \"ORM (Object-Relational Mapping) - это технология программирования, которая связывает объекты приложения с записями в базе данных\",\n  \"videoUrl\": \"https://example.com/video1\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/modules/1/lessons",
+							"host": ["{{base_url}}"],
+							"path": ["api", "modules", "1", "lessons"]
+						}
+					}
+				},
+				{
+					"name": "Get Module Lessons",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/modules/1/lessons",
+							"host": ["{{base_url}}"],
+							"path": ["api", "modules", "1", "lessons"]
+						}
+					}
+				},
+				{
+					"name": "Update Lesson",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Что такое ORM (обновлено)\",\n  \"content\": \"Обновленное содержание урока\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Assignments",
+			"item": [
+				{
+					"name": "Create Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Практическое задание 1\",\n  \"description\": \"Настройте Hibernate в вашем проекте и создайте первую сущность\",\n  \"dueDate\": \"2024-02-15T23:59:59\",\n  \"maxScore\": 100\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/lessons/1/assignments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "lessons", "1", "assignments"]
+						}
+					}
+				},
+				{
+					"name": "Get Assignment by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/assignments/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "assignments", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Course Assignments",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/assignments",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "assignments"]
+						}
+					}
+				},
+				{
+					"name": "Update Assignment",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Практическое задание 1 (обновлено)\",\n  \"description\": \"Обновленное описание задания\",\n  \"maxScore\": 120\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignments/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "assignments", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Submissions",
+			"item": [
+				{
+					"name": "Submit Assignment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "\"Я настроил Hibernate в проекте, создал сущность User с полями id, name, email и настроил маппинг через аннотации @Entity и @Table.\""
+						},
+						"url": {
+							"raw": "{{base_url}}/api/assignments/1/submit?studentId=2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "assignments", "1", "submit"],
+							"query": [
+								{
+									"key": "studentId",
+									"value": "2"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Assignment Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/assignments/1/submissions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "assignments", "1", "submissions"]
+						}
+					}
+				},
+				{
+					"name": "Get Student Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/users/2/submissions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "2", "submissions"]
+						}
+					}
+				},
+				{
+					"name": "Grade Submission",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"score\": 85,\n  \"feedback\": \"Отличная работа! Правильно настроен Hibernate и создана сущность. Небольшие замечания: можно добавить валидацию для email.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/submissions/1/grade",
+							"host": ["{{base_url}}"],
+							"path": ["api", "submissions", "1", "grade"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Quizzes",
+			"item": [
+				{
+					"name": "Create Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Тест по модулю 1\",\n  \"timeLimit\": 30,\n  \"description\": \"Проверка знаний по основам Hibernate\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/modules/1/quiz",
+							"host": ["{{base_url}}"],
+							"path": ["api", "modules", "1", "quiz"]
+						}
+					}
+				},
+				{
+					"name": "Get Quiz by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1"]
+						}
+					}
+				},
+				{
+					"name": "Get Module Quiz",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/modules/1/quiz",
+							"host": ["{{base_url}}"],
+							"path": ["api", "modules", "1", "quiz"]
+						}
+					}
+				},
+				{
+					"name": "Update Quiz",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Тест по модулю 1 (обновлено)\",\n  \"timeLimit\": 45,\n  \"description\": \"Обновленное описание теста\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Questions",
+			"item": [
+				{
+					"name": "Create Question (Single Choice)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Что такое ORM?\",\n  \"type\": \"SINGLE_CHOICE\",\n  \"orderIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1", "questions"]
+						}
+					}
+				},
+				{
+					"name": "Create Question (Multiple Choice)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Какие аннотации используются для маппинга?\",\n  \"type\": \"MULTIPLE_CHOICE\",\n  \"orderIndex\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1", "questions"]
+						}
+					}
+				},
+				{
+					"name": "Get Quiz Questions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1", "questions"]
+						}
+					}
+				},
+				{
+					"name": "Update Question",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"text\": \"Что такое ORM? (обновлено)\",\n  \"orderIndex\": 1\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/questions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "questions", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Quiz Submissions",
+			"item": [
+				{
+					"name": "Submit Quiz",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"studentId\": 2,\n  \"selectedAnswers\": {\n    \"1\": [1],\n    \"2\": [1, 2, 4]\n  }\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1/submit",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1", "submit"]
+						}
+					}
+				},
+				{
+					"name": "Get Student Quiz Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/users/2/quiz-submissions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "users", "2", "quiz-submissions"]
+						}
+					}
+				},
+				{
+					"name": "Get Quiz Submissions",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/quizzes/1/submissions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "quizzes", "1", "submissions"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Course Reviews",
+			"item": [
+				{
+					"name": "Create Review",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rating\": 5,\n  \"comment\": \"Отличный курс! Очень понятно объясняются основы Hibernate и JPA. Много практических заданий.\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/reviews?studentId=2",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "reviews"],
+							"query": [
+								{
+									"key": "studentId",
+									"value": "2"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Course Reviews",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/courses/1/reviews",
+							"host": ["{{base_url}}"],
+							"path": ["api", "courses", "1", "reviews"]
+						}
+					}
+				},
+				{
+					"name": "Update Review",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"rating\": 5,\n  \"comment\": \"Обновленный отзыв: Курс превзошел все ожидания!\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/reviews/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "reviews", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Tags",
+			"item": [
+				{
+					"name": "Create Tag",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Java\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/tags",
+							"host": ["{{base_url}}"],
+							"path": ["api", "tags"]
+						}
+					}
+				},
+				{
+					"name": "Get All Tags",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/tags",
+							"host": ["{{base_url}}"],
+							"path": ["api", "tags"]
+						}
+					}
+				},
+				{
+					"name": "Get Tag by ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/tags/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "tags", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
+
